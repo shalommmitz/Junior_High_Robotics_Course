@@ -1,0 +1,47 @@
+' Message Format:
+
+' first  byte: 7 (MSB): parity
+'              6-5    : 1 (to difrenciate from $AA)
+'              6-0    : robotId
+
+' second byte: 7 (MSB): parity
+'              6      : command parity
+'              5      : left wheel direction: 1=forward 0=backward
+'              4      : right wheel direction: 1=forward 0=backward
+'              3      : LED state
+'              2-0    : command: 0 blink ID, 1 move
+
+' third byte:  7 (MSB): parity
+'              6-0    : right wheel time
+
+' forth  byte: 7 (MSB): parity
+'              6-0    : left wheel time
+
+' fifth  byte: XOR of all prev bytes (created automaticaly)
+' 
+
+Decimal Hex  Binary
+0        0    0000
+1        1    0001
+2        2    0010
+3        3    0011
+4        4    0010
+5        5    0101
+6        6    0110
+7        7    0111
+8        8    1000
+9        9    1001
+10       a    1010
+11       b    1011
+12       c    1100
+13       d    1101
+14       e    1110
+15       f    1111
+
+Byte is composed of 8 bits and two hex digits
+An example: if a byte is 4b (hex), it is 01001011 (hex) 
+
+The left-most bit is called MSB and is numbered 7
+The right-most bit is called LSB and is numbered 0 
+
+
