@@ -1,0 +1,46 @@
+﻿"""
+Migration from ESP8266 D1 Mini to LOLIN/WEMOS ESP32-S2 Mini
+
+The ESP32-S2 Mini uses the same outer-header locations as the
+corresponding ESP8266 D1 Mini signals.
+
+Physical pins use standard DIP numbering, viewed from the component side:
+
+    RST / pin 1   ┌──────────────┐ pin 16 / GPIO1
+                  │              │
+    3.3V / pin 8  └──────────────┘ pin 9 / 5V
+                         USB
+
+Pins are numbered downward along the left side from 1 to 8,
+then upward along the right side from 9 to 16.
+
++-------------------------+-------------------+--------------+-----------------+
+| Function                | Original ESP8266  | Physical Pin | ESP32-S2 GPIO   |
++-------------------------+-------------------+--------------+-----------------+
+| Motor_Left_Direction    | GPIO0             | 12           | GPIO18          |
+| Motor_Left_PWM          | GPIO12            | 5            | GPIO9           |
+| RF_Data_In              | GPIO13            | 6            | GPIO11          |
+| Motor_Right_PWM         | GPIO14            | 4            | GPIO7           |
+| Motor_Right_Direction   | GPIO15            | 7            | GPIO12          |
+| Sw_controlled_LED       | Previously A0     | 2            | GPIO3           |
++-------------------------+-------------------+--------------+-----------------+
+"""
+
+from machine import Pin, PWM
+
+# ----------------------------------------------------------------------
+# GPIO assignments — LOLIN/WEMOS ESP32-S2 Mini
+# ----------------------------------------------------------------------
+
+# Motor control
+MOTOR_LEFT_DIRECTION = Pin(18, Pin.OUT)
+MOTOR_LEFT_PWM = PWM(Pin(9))
+
+MOTOR_RIGHT_PWM = PWM(Pin(7))
+MOTOR_RIGHT_DIRECTION = Pin(12, Pin.OUT)
+
+# RF receiver
+RF_DATA_IN = Pin(11, Pin.IN)
+
+# Switched LED control
+SW_CONTROLLED_LED = Pin(3, Pin.OUT)
